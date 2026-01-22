@@ -1,9 +1,13 @@
-import dotenv from 'dotenv';
-
-dotenv.config();
+import 'dotenv/config';
 
 export const env = {
+  appName: process.env.APP_NAME || 'App',
   nodeEnv: process.env.NODE_ENV || 'development',
   port: Number(process.env.PORT) || 3000,
-  appName: process.env.APP_NAME || 'CRM Backend'
+
+  dbHost: process.env.DB_HOST || 'localhost',
+  dbPort: Number(process.env.DB_PORT) || 5432,
+  dbName: process.env.DB_NAME || '',
+  dbUser: process.env.DB_USER || '',
+  dbPassword: process.env.DB_PASSWORD || '',
 };

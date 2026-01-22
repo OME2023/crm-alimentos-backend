@@ -1,42 +1,32 @@
-import express from 'express';
-import cors from 'cors';
-import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
+import express from 'express'
+import cors from 'cors'
+import helmet from 'helmet'
 
-const app = express();
+import authRoutes from './modules/auth/auth.routes'
 
-/* =====================
-   MIDDLEWARES GLOBALES
-===================== */
-app.use(helmet());
-app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+const app = express()
 
-app.use(
-  rateLimit({
-    windowMs: 15 * 60 * 1000,
-    max: 300
-  })
-);
+/* =========================
+   Middlewares globales
+========================= */
+app.use(cors())
+app.use(helmet())
+app.use(express.json())
 
-/* =====================
-   ROUTES
-===================== */
+/* =========================
+   Health check
+========================= */
 app.get('/api/sistema/health', (_req, res) => {
-  res.status(200).json({
+  res.json({
     status: 'ok',
-    service: 'crm-alimentos-backend',
-    timestamp: new Date().toISOString()
-  });
-});
+    service: 'CRM Alimentos Distribucion',
+    timestamp: new Date().toISOString(),
+  })
+})
 
-/* =====================
-   404
-===================== */
-app.use((_req, res) => {
-  res.status(404).json({
-    error: 'Not Found'
-  });
-});
+/* =========================
+   Rutas
+========================= */
+app.use('/api/auth', authRoutes)
 
-export default app;
+export default app
